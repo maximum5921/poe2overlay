@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="90" className="Ranger" ascendClassName="Deadeye" mainSocketGroup="2" targetVersion="0_1" viewMode="IMPORT">
+		<PlayerStat stat="AverageDamage" value="20000"/>
+		<PlayerStat value="2.5" stat="Speed"/>
+		<PlayerStat stat="CritChance" value="40"/>
+		<PlayerStat stat="CritMultiplier" value="3.5"/>
+		<PlayerStat stat="HitChance" value="90"/>
+		<PlayerStat stat="TotalDPS" value="50000"/>
+		<PlayerStat stat="CombinedDPS" value="52000"/>
+		<PlayerStat stat="FullDPS" value="60000"/>
+		<PlayerStat stat="Life" value="2100"/>
+		<PlayerStat stat="EnergyShield" value="800"/>
+		<PlayerStat stat="Mana" value="600"/>
+		<PlayerStat stat="Evasion" value="12000"/>
+		<PlayerStat stat="TotalEHP" value="25000.5"/>
+		<PlayerStat stat="ChaosMaximumHitTaken" value="inf"/>
+		<PlayerStat stat="FireResist" value="75"/>
+		<PlayerStat stat="ColdResist" value="75"/>
+		<PlayerStat stat="LightningResist" value="70"/>
+		<PlayerStat stat="ChaosResist" value="-19"/>
+		<FullDPSSkill stat="Tornado Shot" value="8000" skillPart="" source=""/>
+		<FullDPSSkill stat="Lightning Arrow" value="52000" skillPart="" source=""/>
+	</Build>
+	<Skills activeSkillSet="2">
+		<SkillSet id="1"><Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Wrong" skillId="WrongPlayer" enabled="true"/></Skill></SkillSet>
+		<SkillSet id="2">
+			<Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="Tornado Shot" skillId="TornadoShotPlayer" enabled="true"/></Skill>
+			<Skill enabled="true" mainActiveSkill="1">
+				<Gem nameSpec="Martial Tempo" skillId="SupportMartialTempoPlayer" enabled="true"/>
+				<Gem nameSpec="Lightning Arrow" skillId="LightningArrowPlayer" enabled="true"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="2">
+		<Item id="1">
+			Rarity: RARE
+Hunter&apos;s &lt;Test&gt; Bow
+Warmonger Bow
+Item Level: 80
+Implicits: 1
+{enchant}{rune}+12% to Lightning Resistance
+{range:0.5}(100-120)% increased Physical Damage
+{range:1}+(1.1-1.5)% to Critical Hit Chance
+			<ModRange range="0.5" id="1"/>
+		</Item>
+		<Item id="2" variant="2">
+			Rarity: UNIQUE
+Old Variant Ring
+Sapphire Ring
+Implicits: 0
+{variant:1}+10 to Strength
+{variant:2}+20 to Strength
+		</Item>
+		<Item id="3">
+			Rarity: MAGIC
+Flask of Testing
+Implicits: 0
+		</Item>
+		<ItemSet id="1"><Slot name="Weapon 1" itemId="3"/></ItemSet>
+		<ItemSet id="2">
+			<Slot name="Ring 1" itemId="2"/><Slot name="Weapon 1" itemId="1"/><Slot name="Flask 1" itemId="3"/><Slot name="Belt" itemId="0"/>
+		</ItemSet>
+	</Items>
+</PathOfBuilding2>

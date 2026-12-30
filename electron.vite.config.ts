@@ -1,0 +1,9 @@
+import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'electron-vite'
+
+export default defineConfig({
+  main: { build: { externalizeDeps: true } },
+  // preload แบบ sandbox ต้องเป็น CommonJS ไฟล์เดียว
+  preload: { build: { rollupOptions: { output: { format: 'cjs', entryFileNames: 'index.cjs' } } } },
+  renderer: { plugins: [vue()] }
+})

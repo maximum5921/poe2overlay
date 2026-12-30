@@ -1,0 +1,34 @@
+{
+  "name": "poe2overlay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PoE2 overlay: price check + currency",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "demo": "electron-vite preview -- --demo",
+    "demo:mock": "electron-vite preview -- --demo --mock",
+    "package": "npm run build && node scripts/package.mjs",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "shots": "electron scripts/shots.cjs",
+    "shots:live": "electron scripts/live.cjs",
+    "shots:engine": "electron scripts/engine.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "electron": "^45.8.2",
+    "electron-vite": "^6.0.0",
+    "typescript": "5.9",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.5"
+  },
+  "dependencies": {
+    "koffi": "^3.6.0"
+  }
+}
