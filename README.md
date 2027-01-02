@@ -34,6 +34,7 @@ exe ยังไม่ได้เซ็นชื่อ Windows อาจเต�
 | Currency, Omen, Rune, Essence, Uncut/Lineage Gem ฯลฯ | poe.ninja |
 | เทียบซื้อขายด้วย Exalted / Divine / Chaos: Currency, Omen, Rune, Essence, Fragment, Soul Core ฯลฯ | poe.ninja แยกตามคู่ เป็นราคาเฉลี่ย ไม่ใช่ราคาตั้งซื้อ/ตั้งขาย |
 | ตารางราคา Unique 8 หมวด | poe.ninja ราคาเดียวต่อชิ้น แปลงเป็นแต่ละสกุล ไม่มีราคาแยกคู่ |
+| หาทางที่ได้กำไรสุด | พิมพ์อัตราตลาดที่เห็นในเกม (ต้องการ : มี) ของ Exalted/Divine/Chaos แล้วเทียบทุกทาง แยกแบบตั้งออเดอร์รอกับแลกทันที ยังไม่หักค่า gold |
 | หมวด Vaal | ของที่เกี่ยวกับ Vaal จากหมวด Currency รวมไว้ที่เดียว |
 | Unique | poe.ninja (ราคากลางของชนิดนั้น ไม่คิดค่า roll) |
 | Rare, Magic, Normal | ไม่มีราคาในโปรแกรม มีปุ่มเปิดเว็บ trade ในเบราว์เซอร์ |

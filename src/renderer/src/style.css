@@ -146,5 +146,8 @@ h2 { margin: 0; font-size: 15px; font-weight: 600; }
 .sockets h3 { margin: 4px 0 0; font-size: 14px; }
 .link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .link:hover { color: var(--gold); text-decoration: underline; }
+.flip { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; text-align: right; }
+.flip > b, .flip > label { text-align: left; }
+.flip input { min-width: 0; width: 100%; text-align: right; }
 .deal { display: grid; grid-template-columns: auto minmax(0, 1fr) 110px; gap: 8px 12px; align-items: center; }
 .deal input { min-width: 0; text-align: right; }

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { NinjaClient } from '../src/main/prices'
-import { compare, profit, type Pair } from '../src/shared/exchange'
+import { compare, profit, type Pair, parseRatio, routes, type Market } from '../src/shared/exchange'
 import { parseExchange, parsePairs, toCategory, toExchangeType } from '../src/shared/ninja'
 import type { Reference } from '../src/shared/prices'
 
@@ -67,4 +67,26 @@ it('ชื่อหน้ารายละเอียดมาจากตา�
   expect(new URL(calls[1]).searchParams.get('id')).toBe('divine-orb')
   for (const id of ['evil', '__proto__', 'constructor', '../leagues']) await expect(client.pairs(id, 'Standard')).rejects.toThrow('ไม่มีข้อมูล')
   expect(calls).toHaveLength(2)
+})
+
+it('อ่านอัตราตามหน้าเกม: ต้องการ : มี', () => {
+  expect(parseRatio('1:370', 'item')).toBe(370)
+  expect(parseRatio('300 : 1', 'currency')).toBe(300)
+  expect(parseRatio('10:9', 'item')).toBeCloseTo(0.9)
+  expect(parseRatio('1,250', 'item')).toBe(1250)
+  for (const bad of ['', '0', '1:0', '0:1', 'x', '1:2:3', '-5', '1e9', '.']) expect(parseRatio(bad, 'item'), bad).toBeNull()
+})
+
+const market = (id: string, exalted: number, ask: number | null, bid: number | null): Market => ({ id, name: id, exalted, ask, bid })
+it('ตัวอย่างในเกม: ซื้อ 370 ขาย 300 ตั้งรอได้ 70 แต่แลกทันทีเสีย 70', () => {
+  const ex = [market('exalted', 1, 370, 300)]
+  expect(routes(ex, 'wait')).toMatchObject([{ pay: 300, get: 370, gain: 70 }])
+  expect(routes(ex, 'now')).toMatchObject([{ pay: 370, get: 300, gain: -70 }])
+})
+it('เทียบทุกสกุล: แปลงเป็น Exalted แล้วเรียงจากกำไรมากสุด ข้ามช่องที่ว่าง', () => {
+  const all = [market('exalted', 1, 370, 300), market('divine', 400, 1, 0.7), market('chaos', 10, null, 31)]
+  const r = routes(all, 'wait')
+  expect(r.map((x) => `${x.buy.id}>${x.sell.id} ${Math.round(x.gain)}`)).toEqual([
+    'divine>divine 120', 'exalted>divine 100', 'divine>exalted 90', 'chaos>divine 90', 'exalted>exalted 70', 'chaos>exalted 60'])
+  expect(routes([market('exalted', 1, 370, null)], 'wait')).toEqual([])
 })

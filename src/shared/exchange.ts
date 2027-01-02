@@ -59,3 +59,44 @@ export function profit(amount: number, buy: number, sell: number): { cost: numbe
   if (![amount, buy, sell].every((n) => Number.isFinite(n) && n > 0)) return null
   return { cost: amount * buy, income: amount * sell, gain: amount * (sell - buy), percent: sell / buy - 1 }
 }
+
+/**
+ * อ่านอัตราที่พิมพ์ตามหน้า Currency Exchange ของเกม ซึ่งแสดงเป็น "ต้องการ : มี"
+ * คืนจำนวนสกุลเงินต่อ 1 ชิ้น, พิมพ์เลขเดียวถือว่าเป็นราคาต่อชิ้นแล้ว
+ * want: 'item' = ต้องการของ (1:370), 'currency' = ต้องการเงิน (300:1)
+ */
+export function parseRatio(text: string, want: 'item' | 'currency'): number | null {
+  const m = /^(\d+(?:\.\d+)?|\.\d+)(?:[:/](\d+(?:\.\d+)?|\.\d+))?$/.exec(text.replace(/[\s,]/g, ''))
+  if (!m) return null
+  const [a, b] = [Number(m[1]), m[2] === undefined ? null : Number(m[2])]
+  const n = b === null ? a : want === 'item' ? b / a : a / b
+  return Number.isFinite(n) && n > 0 ? n : null
+}
+
+/** อัตราตลาดของของชิ้นหนึ่งในสกุลหนึ่ง */
+export interface Market {
+  id: string
+  name: string
+  /** 1 หน่วยของสกุลนี้เท่ากับกี่ Exalted */
+  exalted: number
+  /** กดซื้อทันทีจ่ายต่อชิ้น */
+  ask: number | null
+  /** กดขายทันทีได้ต่อชิ้น */
+  bid: number | null
+}
+/** จ่าย/รับต่อชิ้นเป็นหน่วยของสกุลนั้น ส่วน cost, income, gain เป็น Exalted */
+export interface Route { buy: Market; sell: Market; pay: number; get: number; cost: number; income: number; gain: number; percent: number }
+
+/**
+ * ทุกทางที่ซื้อด้วยสกุลหนึ่งแล้วขายเป็นอีกสกุล เรียงจากกำไรมากสุด
+ * wait: ตั้งออเดอร์รอ จึงซื้อได้ที่ราคาฝั่งขายและขายได้ที่ราคาฝั่งซื้อ, now: แลกทันทีทั้งสองขา
+ */
+export function routes(markets: Market[], mode: 'wait' | 'now'): Route[] {
+  const [payAt, getAt] = mode === 'wait' ? (['bid', 'ask'] as const) : (['ask', 'bid'] as const)
+  return markets.flatMap((buy) => markets.flatMap((sell): Route[] => {
+    const [pay, get] = [buy[payAt], sell[getAt]]
+    if (pay === null || get === null) return []
+    const p = profit(1, pay * buy.exalted, get * sell.exalted)
+    return p ? [{ buy, sell, pay, get, ...p }] : []
+  })).sort((a, b) => b.gain - a.gain)
+}

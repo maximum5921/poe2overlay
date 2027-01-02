@@ -5,6 +5,7 @@ import { percent } from '../../../shared/gear'
 import { isUniqueType, type Category } from '../../../shared/ninja'
 import { formatAmount, type PriceProvider, type Reference } from '../../../shared/prices'
 import { errorText } from '../provider'
+import FlipBox from './FlipBox.vue'
 import SourceNote from './SourceNote.vue'
 
 const props = defineProps<{ provider: PriceProvider; league: string; rates: Reference[]; items: Reference[]; type: Category }>()
@@ -108,6 +109,8 @@ watch([id, () => props.league], load, { immediate: true })
       </table>
     </template>
 
+    <FlipBox v-if="!unique" :key="id" :units="units" :price="price" />
+    <template v-else>
     <h2>คิดกำไรจากราคาในเกม</h2>
     <div class="deal">
       <label for="deal-buy">ซื้อชิ้นละ</label>
@@ -126,7 +129,8 @@ watch([id, () => props.league], load, { immediate: true })
       <span>ระยะห่างซื้อ–ขาย {{ price(Math.abs(deal.gain) / Number(amount)) }}/ชิ้น</span>
       <span class="dim">จ่าย {{ price(deal.cost) }} · ได้ {{ price(deal.income) }}</span>
     </div>
-    <p class="dim source">{{ unique ? 'ใส่ราคาที่ผู้เล่นตั้งซื้อขาย' : 'ใส่อัตราที่เห็นใน Currency Exchange ของเกม ยังไม่หักค่า gold' }} ถ้าซื้อกับขายคนละสกุล จะแปลงด้วยราคาเฉลี่ยในหน้าราคา</p>
+    <p class="dim source">ใส่ราคาที่ผู้เล่นตั้งซื้อขาย ถ้าซื้อกับขายคนละสกุล จะแปลงด้วยราคาเฉลี่ยในหน้าราคา</p>
+    </template>
     <SourceNote v-if="table && !provider.isMock" :at="table.at" :stale="table.stale" />
   </div>
 </template>

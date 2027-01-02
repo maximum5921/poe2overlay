@@ -28,6 +28,8 @@ let settings: Settings = DEFAULTS
 let active = false
 let open = false
 let busy = false
+/** เปิดแผงจากไอคอนข้างนาฬิกา แสดงได้แม้เกมไม่อยู่หน้าสุด จนกว่าจะปิดแผง */
+let pinned = false
 let game: GameWindow | null = null
 let blockedHotkeys: string[] = []
 
@@ -93,7 +95,7 @@ function followGame(): void {
     const now = win.getBounds()
     if (now.x !== area.x || now.y !== area.y || now.width !== area.width || now.height !== area.height) win.setBounds(area)
   }
-  setActive(found !== null || (win.isVisible() && win.isFocused()))
+  setActive(found !== null || pinned || (win.isVisible() && win.isFocused()))
 }
 
 function saveSettings(patch: unknown): SaveResult {
@@ -188,6 +190,7 @@ function setupIpc(): void {
     if (!trusted(e)) return
     const wasOpen = open
     open = on === true
+    if (!open) pinned = false
     if (open || !wasOpen) return
     win.setIgnoreMouseEvents(true, { forward: true })
     // คืนโฟกัสให้เกมเมื่อปิดแผง
@@ -228,6 +231,12 @@ function createWindow(): void {
   else void win.loadFile(join(__dirname, '../renderer/index.html'))
 }
 
+function togglePanel(): void {
+  pinned = !open
+  if (pinned) setActive(true)
+  send({ view: 'toggle' })
+}
+
 function createTray(): void {
   const size = 16
   const px = Buffer.alloc(size * size * 4)
@@ -238,7 +247,7 @@ function createTray(): void {
   tray = new Tray(nativeImage.createFromBitmap(px, { width: size, height: size }))
   tray.setToolTip(demo ? 'PoE2 Overlay (demo)' : 'PoE2 Overlay')
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'เปิด/ปิดแผง', enabled: demo, click: () => send({ view: 'toggle' }) },
+    { label: 'เปิด/ปิดแผง', click: togglePanel },
     { type: 'separator' },
     { label: 'ออกจากโปรแกรม', click: () => app.quit() }
   ]))
@@ -250,7 +259,7 @@ if (!app.requestSingleInstanceLock()) {
   app.exit(0)
 } else {
   app.on('second-instance', () => {
-    if (win && active && !open) send({ view: 'toggle' })
+    if (win && !open) togglePanel()
   })
   void app.whenReady().then(() => {
     session.defaultSession.setPermissionRequestHandler((_w, _p, cb) => cb(false))
