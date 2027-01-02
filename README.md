@@ -21,10 +21,12 @@ npm start           # ใช้กับเกม (ต้องเป็น Wind
 
 hotkey ทำงานเฉพาะตอนเกมอยู่หน้าสุด (ยกเว้นโหมด demo) และเปลี่ยนได้ในหน้าตั้งค่า
 
-## แพ็กเป็นโปรแกรม
-`npm run package` (ต้องมี `vendor/pob` ก่อน ดูหัวข้อตัวละคร) ได้โฟลเดอร์ `dist/PoE2-Overlay-win32-x64` เปิดด้วย `PoE2-Overlay.exe` ไม่ต้องติดตั้ง Node · ลองโดยไม่เปิดเกม: `PoE2-Overlay.exe --demo`
+## ติดตั้ง (ไม่ต้องลง Node)
+โหลด `PoE2-Overlay-Setup-<เวอร์ชัน>.exe` จากหน้า [Releases](https://github.com/maximum5921/poe2overlay/releases/latest) แล้วเปิด จะติดตั้งและเปิดโปรแกรมให้เอง ไม่ต้องใช้สิทธิ์ admin ถอนได้ที่ Settings > Apps ของ Windows (ค่าที่ตั้งไว้ไม่ถูกลบ) · Windows x64
 
-ไฟล์ zip ที่แพ็กแล้วอยู่ในหน้า Releases · exe ยังไม่ได้เซ็นชื่อ Windows อาจเตือน SmartScreen
+exe ยังไม่ได้เซ็นชื่อ Windows อาจเตือน SmartScreen: กด More info > Run anyway · ถ้าไม่อยากติดตั้ง มีไฟล์ zip ให้แตกแล้วเปิด `PoE2-Overlay.exe` · ลองโดยไม่เปิดเกม: `PoE2-Overlay.exe --demo`
+
+แพ็กเอง: `npm run package` (ต้องมี `vendor/pob` ก่อน ดูหัวข้อตัวละคร) ได้ตัวติดตั้งและโฟลเดอร์ `dist/PoE2-Overlay-win32-x64`
 
 ## แหล่งราคา
 | ไอเทม | แหล่ง |

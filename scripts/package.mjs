@@ -1,5 +1,6 @@
-// แพ็กเป็นโปรแกรม Windows พร้อมใช้: npm run package (ต้อง build ก่อน) ได้ dist/PoE2-Overlay-win32-x64
+// แพ็กเป็นโปรแกรม Windows: npm run package ได้โฟลเดอร์ dist/PoE2-Overlay-win32-x64 และตัวติดตั้ง dist/PoE2-Overlay-Setup-<เวอร์ชัน>.exe
 import { packager } from '@electron/packager'
+import { build, Platform } from 'electron-builder'
 import { cpSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -14,4 +15,21 @@ const [dir] = await packager({
 })
 cpSync('engine/LICENSE-PathOfBuilding.md', join(dir, 'LICENSE-PathOfBuilding.md'))
 cpSync('README.md', join(dir, 'README.md'))
-console.log(dir)
+
+// ตัวติดตั้งไฟล์เดียว ลงเฉพาะผู้ใช้นี้ ไม่ต้องใช้สิทธิ์ admin ถอนแล้วไม่ลบค่าที่ตั้งไว้
+const files = await build({
+  targets: Platform.WINDOWS.createTarget('nsis'),
+  prepackaged: dir,
+  publish: 'never',
+  config: {
+    appId: 'com.maximum5921.poe2overlay',
+    productName: 'PoE2 Overlay',
+    directories: { output: 'dist' },
+    win: { executableName: 'PoE2-Overlay' },
+    nsis: {
+      oneClick: true, perMachine: false, deleteAppDataOnUninstall: false, differentialPackage: false,
+      artifactName: 'PoE2-Overlay-Setup-${version}.${ext}'
+    }
+  }
+})
+console.log(dir, files)
